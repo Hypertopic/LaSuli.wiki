@@ -34,7 +34,7 @@ p. 295-306.
 
 Aurélien Bénel, Christophe Lejeune, Chao Zhou.
 [Éloge de l'hétérogénéité des structures d'analyse de textes](http://www.cairn.info/resume.php?ID_ARTICLE=DN_132_0041).
-Document numérique (RSTI) vol. 13 no. 2. 
+Document numérique (RSTI), vol. 13, no. 2. 
 Hermès-Lavoisier, 2010.
 p. 41-56.
 
