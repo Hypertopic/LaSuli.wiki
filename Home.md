@@ -1,4 +1,16 @@
-The name of "LaSuli" is a french acronym for "Logiciel d'annotation sociale à l'usage des lecteurs-interprètes" ([social annotation](wiki/screencasts.html) software for interpretative reading).
+The name of "LaSuli" is a french acronym for "Logiciel d'annotation sociale à l'usage des lecteurs-interprètes" (social annotation software for interpretative reading).
+
+Functional features
+-------------------
+
+- [Bottom-up analysis](wiki/screencasts.html) of a text on the Web.
+- [Reading analyses done by others](wiki/screencasts.html).
+- Tagging a page on the Web.
+
+Technical features
+------------------
+
+- Compliance with Hypertopic protocol v2.
 
 Credits
 -------
@@ -8,6 +20,7 @@ Project management: Aurélien Bénel.
 * 2005: Aurélien Bénel and Mona Farhat designed a first mockup of a social annotation software as a complement to Porphyry.
 * 2008-2009: Chao Zhou developed LaSuli as a Firefox extension so that it can be used on any existing HTML or TXT resource on the Web.
 * 2009-2010: Chao Zhou adopted a new technology to improve LaSuli user interface.
+* 2010-2011: Chao Zhou 
 
 References
 ----------
