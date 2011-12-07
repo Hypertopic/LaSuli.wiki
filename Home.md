@@ -3,8 +3,8 @@ The name of "LaSuli" is a french acronym for "Logiciel d'annotation sociale à l
 Functional features
 -------------------
 
-- [Bottom-up analysis](wiki/screencasts.html) of a text on the Web.
-- [Reading analyses done by others](wiki/screencasts.html).
+- [Bottom-up analysis](http://chao.github.com/LaSuli/#create) of a text on the Web.
+- [Reading analyses done by others](http://chao.github.com/LaSuli/#read).
 - Tagging a page on the Web.
 
 Technical features
