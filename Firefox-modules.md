@@ -1,15 +1,15 @@
-LaSuli uses a lot of Firefox modules.
+LaSuli uses a lot of Firefox components.
 With Firefox updates getting more and more frequent, we should keep an eye on deprecation of those modules:
 * nsIConsoleService
 * nsIContentPrefService
 * nsIConverterInputStream
 * nsIConverterOutputStream
-* nsIDOMWindow
-* nsIDocShellTreeItem
+* (nsIDOMWindow)[https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsIDOMWindow]
+* nsIDocShellTreeItem (undocumented !?)
 * nsIFile
 * nsIFileOutputStream
 * nsIIOService
-* nsIInterfaceRequestor
+* [nsIInterfaceRequestor](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsIInterfaceRequestor)
 * nsILocale
 * nsILocaleService
 * nsIObserver
@@ -29,7 +29,7 @@ With Firefox updates getting more and more frequent, we should keep an eye on de
 * nsITimer
 * nsIURI
 * nsIUUIDGenerator
-* nsIWebNavigation
+* [nsIWebNavigation](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsIWebNavigation)
 * nsIWebProgress
 * nsIWebProgressListener
 * nsIWindowMediator
