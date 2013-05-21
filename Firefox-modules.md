@@ -4,7 +4,7 @@ With Firefox updates getting more and more frequent, we should keep an eye on de
 * nsIContentPrefService
 * nsIConverterInputStream
 * nsIConverterOutputStream
-* (nsIDOMWindow)[https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsIDOMWindow]
+* [nsIDOMWindow](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsIDOMWindow)
 * nsIDocShellTreeItem (undocumented !?)
 * nsIFile
 * nsIFileOutputStream
