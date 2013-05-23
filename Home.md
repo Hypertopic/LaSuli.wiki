@@ -24,7 +24,7 @@ Project management: Aurélien Bénel.
 References
 ----------
 
-* [Du virtuel au manipulable : Quelles interfaces homme/machine pour l’appropriation des documents dans les bibliothèques numériques ? (2005)](http://publications.tech-cico.fr/3a62661aaac86392d9dbc5dfad058ca9)
-* [Éloge de l'hétérogénéité des structures d'analyse de textes (2010)](http://publications.tech-cico.fr/71376a63935238483d1e86d5690004a3)
+* [Du virtuel au manipulable : Quelles interfaces homme/machine pour l’appropriation des documents dans les bibliothèques numériques ? (2005)](http://publications.icd.utt.fr/3a62661aaac86392d9dbc5dfad058ca9)
+* [Éloge de l'hétérogénéité des structures d'analyse de textes (2010)](http://publications.icd.utt.fr/71376a63935238483d1e86d5690004a3)
 * [LaSuli : un outil pour le travail intellectuel (2011)]
-(http://publications.tech-cico.fr/df373f23379e74d43aee4ce24402fe55)
+(http://publications.icd.utt.fr/df373f23379e74d43aee4ce24402fe55)
