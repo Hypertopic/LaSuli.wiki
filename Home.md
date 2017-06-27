@@ -3,8 +3,8 @@ The name of "LaSuli" is a french acronym for "Logiciel d'annotation sociale à l
 Functional features
 -------------------
 
-- [Bottom-up analysis](http://hypertopic.org/Media/if14_lasuli_create-2.mov) of a text on the Web.
-- [Reading analyses done by others](http://hypertopic.org/Media/if14_lasuli_read.mov).
+- [Bottom-up analysis](http://hypertopic.org/Media/if14_lasuli_create.mp4) of a text on the Web.
+- [Reading analyses done by others](http://hypertopic.org/Media/if14_lasuli_read.mp4).
 - Tagging a page on the Web.
 
 Technical features
