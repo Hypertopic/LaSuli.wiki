@@ -22,7 +22,7 @@ The manifest.json file can also contain pointers to several other types of files
 * Default settings for both browser and sidebar (title, icons, etc)
 * Background scripts
 
-## Background Scripts
+## Background scripts
 
 Web extensions often need to perform long-term operations, that should not depend on the particular web page or browser window. To help with that, we have background scripts. They are loaded as soon as the web extension is opened and will stay until the extension is disabled/uninstalled. It is also possible to load background pages by specifying a HTML-file. The script has to be specified in the manifest.json file (as mentioned above).
 
@@ -54,4 +54,20 @@ Similarly to background scripts, the sidebar has to be specified in the manifest
     "default_panel": "/page/sidebar.html"
   },`
 
-All of the aforementioned user interface components are a type of Extension pages (more about them below). It means that it is also possible to access the WebExtensions API, just like with background scripts. This is done also with the **browser** namespace.
+All of the aforementioned user interface components are a type of Extension pages. It means that it is also possible to access the WebExtensions API, just like with background scripts. This is done also with the **browser** namespace.
+
+## Content scripts
+
+Content scripts are scripts that are loaded into the web page and run within the context of that page (as opposed to background scripts which are part of the extension, or scripts which are part of the web site itself). Background scripts can't directly access the content of web pages. So if your extension needs to do that, you need content scripts. In the case of LaSuli, we need to highlight words on the web page, so that is why content scripts are useful to this project. 
+
+Content scripts are able to use a small subset of the WebExtention APIs and they can exchange messages with the background scripts. 
+
+In LaSuli project, we can find the content scripts in **src/contentScripts** directory.
+
+## Web accessible resources
+
+Web accessible resources are images, HTML, CSS and JavaScript that is included in the extension. In the case of LaSuli, there are some buttons and icons that are displayed in the extension. These are located in the **extension/button** and **extension/icons** directories.
+
+# Conclusion
+
+These main structural components presented make up the project tree of LaSuli. With this documentation, it should be more clear how LaSuli web extension is built up and give some insight into its workings.
