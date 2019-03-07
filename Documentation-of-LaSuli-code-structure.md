@@ -45,7 +45,7 @@ A web extension can also include various user interface components, whose conten
 * Popups
 * Option pages
 
-In the case of LaSuli, we have a sidebar. A sidebar is a pane on the left-hand side of the webpage. In LaSuli, this is where the user can see the results of their analysis. 
+In the case of LaSuli, we have a sidebar. A sidebar is a pane on the left-hand side of the webpage. In LaSuli, this is where the user can see the results of their analysis. In the project, the HTML-document can be found in **extension/page** directory. 
 
 ![Example of user using the sidebar](https://pasteboard.co/I4jIH40.png)
 
@@ -53,3 +53,5 @@ Similarly to background scripts, the sidebar has to be specified in the manifest
 `"sidebar_action": {
     "default_panel": "/page/sidebar.html"
   },`
+
+All of the aforementioned user interface components are a type of Extension pages (more about them below). It means that it is also possible to access the WebExtensions API, just like with background scripts. This is done also with the **browser** namespace.
