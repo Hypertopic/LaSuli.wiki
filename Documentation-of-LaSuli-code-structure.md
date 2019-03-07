@@ -29,4 +29,8 @@ Web extensions often need to perform long-term operations, that should not depen
 In LaSuli, the background scripts can be found in **src/backgroundScripts** directory. 
 
 The specification in the manifest.json file is done in the following manner:
-![Background script specification in manifest.json file](https://ibb.co/6mK3YY5)
+`"background": {
+    "scripts" : [
+      "/dist/background.js"
+    ]
+  },`
