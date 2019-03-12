@@ -47,8 +47,6 @@ A web extension can also include various user interface components, whose conten
 
 In the case of LaSuli, we have a sidebar. A sidebar is a pane on the left-hand side of the webpage. In LaSuli, this is where the user can see the results of their analysis. In the project, the HTML-document can be found in **extension/page** directory. 
 
-![Example of user using the sidebar](https://pasteboard.co/I4jIH40.png)
-
 Similarly to background scripts, the sidebar has to be specified in the manifest.json file. It is done in the following manner:
 `"sidebar_action": {
     "default_panel": "/page/sidebar.html"
