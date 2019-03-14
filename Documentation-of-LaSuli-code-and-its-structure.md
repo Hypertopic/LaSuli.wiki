@@ -62,9 +62,25 @@ All of the aforementioned user interface components are a type of Extension page
 
 Content scripts are scripts that are loaded into the web page and run within the context of that page (as opposed to background scripts which are part of the extension, or scripts which are part of the web site itself). Background scripts can't directly access the content of web pages. So if your extension needs to do that, you need content scripts. In the case of LaSuli, we need to highlight words on the web page, so that is why content scripts are useful to this project. 
 
-Content scripts are able to use a small subset of the WebExtention APIs and they can exchange messages with the background scripts. 
+Content scripts are able to use a small subset of the WebExtension APIs and they can exchange messages with the background scripts, which will be more thoroughly described below. 
 
 In LaSuli project, we can find the content scripts in **src/contentScripts** directory.
+
+There are 3 ways to load a content script into a web page:
+1. At install time, into pages that match URL patterns using the content_scripts key in your manifest.json
+2. At runtime, into pages that match URL patterns using the contentScripts API
+3. At runtime, into specific tabs using tabs.executeScript()
+
+An example from LaSuli, where a background script uses the 3rd method to load a content script:
+
+```
+async () => {
+	await tabs.executeScript(this.props.tabId, {
+		file: '/dist/content.js'
+	});
+}
+```
+
 
 ### Web accessible resources
 
@@ -132,6 +148,32 @@ browser.tabs.onActivated.addListener(async (activeInfo) => {
 As we can see, indeed the code resembles synchronous code, it looks simple and clean. The Promise returned from the API (browser namespace) will be handled nicely.
 
 **NB!** It has to be remembered that async/await is not supported by all browsers (ex. IE) and behave accordingly. 
+
+### Messages
+
+In order to communicate with the background scripts, the content scripts utilise a messaging system. There are two basic patterns for communicating between the background scripts and content scripts: 
+1. You can send one-off messages, with an optional response
+2. You can set up a longer-lived connection between the two sides, and use that connection to exchange messages.
+
+LaSuli uses the first option, so this one will be described below.
+
+|                       | In content script              | In background script        |
+| --------------------- | ------------------------------ | --------------------------- |
+| **Send a message**    | browser.runtime.sendMessage()  | browser.tabs.sendMessage()  |
+| **Receive a message** | browser.runtime.onMessage      | browser.runtime.onMessage   |
+
+As it is seen, there are 3 different APIs to communicate, depending on the type of script and if it is needed to send or receive a message. The API for receiving a message stays the same for both content and background scripts, but it is important to pay attention to the differences in sending a message.
+
+Below are some examples from LaSuli to illustrate this concept.
+
+Let's say that we have a background script file 
+```
+browser.tabs.sendMessage(this.props.tabId, {
+	aim: 'highlight',
+	labels,
+	fragments
+})
+```
 
 # Conclusion
 
