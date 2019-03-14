@@ -80,7 +80,7 @@ async () => {
 	});
 }
 ```
-
+This function is asynchronous (notice the async/await keywords), which is described in more detail below.
 
 ### Web accessible resources
 
@@ -166,7 +166,7 @@ As it is seen, there are 3 different APIs to communicate, depending on the type 
 
 Below are some examples from LaSuli to illustrate this concept.
 
-Let's say that we have a background script file 
+Let's say that we have a background script file that wishes to send a message to a content script. It will utilise the **browser.tabs.sendMessage** API to send a message. Notice the **aim** attribute of the message.
 ```
 browser.tabs.sendMessage(this.props.tabId, {
 	aim: 'highlight',
@@ -174,6 +174,21 @@ browser.tabs.sendMessage(this.props.tabId, {
 	fragments
 })
 ```
+This message will be received by the content script using the **browser.runtime.onMessage** API.
+```
+browser.runtime.onMessage.addListener(messageHandler);
+```
+This will call the function messageHandler, whose aim is to decipher the message and act accordingly. The cases are recognised by the aim attribute (remember from before).
+```
+messageHandler = async (message) => {
+	switch (message.aim) {
+	case 'highlight':
+		erase();
+		highlight(message.fragments, message.labels);
+		return true;
+```
+
+
 
 # Conclusion
 
