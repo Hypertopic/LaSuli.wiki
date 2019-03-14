@@ -66,6 +66,14 @@ In LaSuli project, we can find the content scripts in **src/contentScripts** dir
 
 Web accessible resources are images, HTML, CSS and JavaScript that is included in the extension. In the case of LaSuli, there are some buttons and icons that are displayed in the extension. These are located in the **extension/button** and **extension/icons** directories.
 
+# Some important principles
+
+In this section, some more important principles of development in LaSuli will be described. Understanding these concepts and how they work will provide better understanding of this web extension and its mechanisms.
+
+## Asynchronous operations
+
+
+
 # Conclusion
 
 These main structural components presented make up the project tree of LaSuli. With this documentation, it should be more clear how LaSuli web extension is built up and give some insight into its workings.
