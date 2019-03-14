@@ -28,11 +28,13 @@ Web extensions often need to perform long-term operations, that should not depen
 
 In LaSuli, the background scripts can be found in **src/backgroundScripts** directory. The specification in the manifest.json file is done in the following manner:
 
-`"background": {
+```
+"background": {
     "scripts" : [
       "/dist/background.js"
     ]
-  },`
+  },
+```
 
 Another bonus of background scripts is the ability to use any of the WebExtension APIs in the script, provided you have specified the permissions in the manifest.json file. 
 
@@ -48,9 +50,11 @@ A web extension can also include various user interface components, whose conten
 In the case of LaSuli, we have a sidebar. A sidebar is a pane on the left-hand side of the webpage. In LaSuli, this is where the user can see the results of their analysis. In the project, the HTML-document can be found in **extension/page** directory. 
 
 Similarly to background scripts, the sidebar has to be specified in the manifest.json file. It is done in the following manner:
-`"sidebar_action": {\
-    "default_panel": "/page/sidebar.html"\
-  },`
+```
+"sidebar_action": {
+    "default_panel": "/page/sidebar.html"
+  },
+```
 
 All of the aforementioned user interface components are a type of Extension pages. It means that it is also possible to access the WebExtensions API, just like with background scripts. This is done also with the **browser** namespace.
 
@@ -72,7 +76,39 @@ In this section, some more important principles of development in LaSuli will be
 
 ### Asynchronous operations
 
-As it was also mentioned before, the background and content scripts utilise the JavaScript/WebExtension APIs in their work. To do this, we use the **browser** namespace. Some of these APIs will return a Promise, which is an  object that represents the eventual completion (or failure) of an asynchronous operation, and its resulting value.
+As it was also mentioned before, the background and content scripts utilise the JavaScript/WebExtension APIs in their work. To do this, we use the **browser** namespace. Some of these APIs will return a Promise, which is an  object that represents the eventual completion (or failure) of an asynchronous operation, and its resulting value. In the example below, the functionality of a Promise will be demonstrated:
+
+```
+var promise1 = new Promise(function(resolve, reject) {
+  setTimeout(function() {
+    resolve('foo');
+  }, 300);
+});
+
+promise1.then(function(value) {
+  console.log(value);
+  // expected output: "foo"
+});
+
+console.log(promise1);
+// expected output: [object Promise]
+```
+
+As it is seen in the example, the Promise itself is just an object and calling on it will not return any value. But by applying the **.then()** function on it, we can access the value when the Promise will get fulfilled (or rejected). It is also possible to chain multiple Promises together, which is called **chaining**. It is very useful in cases when the later Promises depend on the completion of the first ones. It looks like this:
+
+```
+doSomething()
+.then(function(result) {
+  return doSomethingElse(result);
+})
+.then(function(newResult) {
+  return doThirdThing(newResult);
+})
+.then(function(finalResult) {
+  console.log('Got the final result: ' + finalResult);
+})
+.catch(failureCallback);
+```
 
 # Conclusion
 
