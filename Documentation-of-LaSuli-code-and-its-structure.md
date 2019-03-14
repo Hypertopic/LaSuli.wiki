@@ -76,7 +76,7 @@ In this section, some more important principles of development in LaSuli will be
 
 ### Asynchronous operations
 
-As it was also mentioned before, the background and content scripts utilise the JavaScript/WebExtension APIs in their work. To do this, we use the **browser** namespace. Some of these APIs will return a Promise, which is an  object that represents the eventual completion (or failure) of an asynchronous operation, and its resulting value. In the example below, the functionality of a Promise will be demonstrated:
+As it was also mentioned before, the background and content scripts utilise the JavaScript/WebExtension APIs in their work. To do this, we use the **browser** namespace. Some of these APIs will return a **Promise**, which is an  object that represents the eventual completion (or failure) of an asynchronous operation, and its resulting value. In the example below, the functionality of a Promise will be demonstrated:
 
 ```
 var promise1 = new Promise(function(resolve, reject) {
@@ -109,6 +109,27 @@ doSomething()
 })
 .catch(failureCallback);
 ```
+
+Sometimes these chains can get very long and complicated. This is where the async/await functionality becomes very useful. It helps to simplify and clean your code by helping to write asynchronous code in a way that looks synchronous. Here are the steps to follow for using async/await in React:
+
+1. Put the async keyword in front of your functions
+2. Use await in the function’s body
+3. Catch the errors
+
+Let's look at some LaSuli code examples where this method is used.
+
+```
+browser.tabs.onActivated.addListener(async (activeInfo) => {
+	try {
+		let tab = await tabs.get(activeInfo.tabId);
+		await updateHighlightNumber(tab.id, tab.url, false);
+	} catch (e) {
+		errorHandler(e, activeInfo.tabId);
+	}
+});
+```
+
+As we can see, indeed the code resembles synchronous code, it looks simple and clean. The Promise returned from the API (browser namespace) will be handled nicely.
 
 # Conclusion
 
