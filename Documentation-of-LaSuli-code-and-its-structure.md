@@ -131,6 +131,8 @@ browser.tabs.onActivated.addListener(async (activeInfo) => {
 
 As we can see, indeed the code resembles synchronous code, it looks simple and clean. The Promise returned from the API (browser namespace) will be handled nicely.
 
+**NB!** It has to be remembered that async/await is not supported by all browsers (ex. IE) and behave accordingly. 
+
 # Conclusion
 
 These main structural components presented make up the project tree of LaSuli. With this documentation, it should be more clear how LaSuli web extension is built up and give some insight into its workings.
