@@ -6,7 +6,7 @@ In this section, the structure of LaSuli web extension will be documented and ex
 
 A web extension is essentially a collection of files that are packaged for easy distribution and installation. The files and directories usually follow a certain structure, which components will be described below.
 
-## manifest.json
+### manifest.json
 
 This is the only file that is mandatory for every extension. In this file, the basic metadata of the extension will be described.
 
@@ -22,7 +22,7 @@ The manifest.json file can also contain pointers to several other types of files
 * Default settings for both browser and sidebar (title, icons, etc)
 * Background scripts
 
-## Background scripts
+### Background scripts
 
 Web extensions often need to perform long-term operations, that should not depend on the particular web page or browser window. To help with that, we have background scripts. They are loaded as soon as the web extension is opened and will stay until the extension is disabled/uninstalled. It is also possible to load background pages by specifying a HTML-file. The script has to be specified in the manifest.json file (as mentioned above).
 
@@ -38,7 +38,7 @@ Another bonus of background scripts is the ability to use any of the WebExtensio
 
 In LaSuli, the APIs are accessed using the **browser** namespace. For example: `tabs = browser.tabs;`
 
-## Sidebar
+### Sidebar
 
 A web extension can also include various user interface components, whose content is defined as a HTML-document. These can be for example:
 * Sidebars 
@@ -48,13 +48,13 @@ A web extension can also include various user interface components, whose conten
 In the case of LaSuli, we have a sidebar. A sidebar is a pane on the left-hand side of the webpage. In LaSuli, this is where the user can see the results of their analysis. In the project, the HTML-document can be found in **extension/page** directory. 
 
 Similarly to background scripts, the sidebar has to be specified in the manifest.json file. It is done in the following manner:
-`"sidebar_action": {
-    "default_panel": "/page/sidebar.html"
+`"sidebar_action": {\
+    "default_panel": "/page/sidebar.html"\
   },`
 
 All of the aforementioned user interface components are a type of Extension pages. It means that it is also possible to access the WebExtensions API, just like with background scripts. This is done also with the **browser** namespace.
 
-## Content scripts
+### Content scripts
 
 Content scripts are scripts that are loaded into the web page and run within the context of that page (as opposed to background scripts which are part of the extension, or scripts which are part of the web site itself). Background scripts can't directly access the content of web pages. So if your extension needs to do that, you need content scripts. In the case of LaSuli, we need to highlight words on the web page, so that is why content scripts are useful to this project. 
 
@@ -62,7 +62,7 @@ Content scripts are able to use a small subset of the WebExtention APIs and they
 
 In LaSuli project, we can find the content scripts in **src/contentScripts** directory.
 
-## Web accessible resources
+### Web accessible resources
 
 Web accessible resources are images, HTML, CSS and JavaScript that is included in the extension. In the case of LaSuli, there are some buttons and icons that are displayed in the extension. These are located in the **extension/button** and **extension/icons** directories.
 
@@ -70,9 +70,9 @@ Web accessible resources are images, HTML, CSS and JavaScript that is included i
 
 In this section, some more important principles of development in LaSuli will be described. Understanding these concepts and how they work will provide better understanding of this web extension and its mechanisms.
 
-## Asynchronous operations
+### Asynchronous operations
 
-
+As it was also mentioned before, the background and content scripts utilise the JavaScript/WebExtension APIs in their work. To do this, we use the **browser** namespace. Some of these APIs will return a Promise, which is an  object that represents the eventual completion (or failure) of an asynchronous operation, and its resulting value.
 
 # Conclusion
 
