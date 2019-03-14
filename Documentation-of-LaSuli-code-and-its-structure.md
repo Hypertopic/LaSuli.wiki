@@ -38,7 +38,8 @@ In LaSuli, the background scripts can be found in **src/backgroundScripts** dire
 
 Another bonus of background scripts is the ability to use any of the WebExtension APIs in the script, provided you have specified the permissions in the manifest.json file. 
 
-In LaSuli, the APIs are accessed using the **browser** namespace. For example: `tabs = browser.tabs;`
+In LaSuli, the APIs are accessed using the **browser** namespace. For example: 
+```tabs = browser.tabs;```
 
 ### Sidebar
 
