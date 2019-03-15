@@ -26,7 +26,16 @@ The manifest.json file can also contain pointers to several other types of files
 
 Web extensions often need to perform long-term operations, that should not depend on the particular web page or browser window. To help with that, we have background scripts. They are loaded as soon as the web extension is opened and will stay until the extension is disabled/uninstalled. It is also possible to load background pages by specifying a HTML-file. The script has to be specified in the manifest.json file (as mentioned above).
 
-In LaSuli, the background scripts can be found in **src/backgroundScripts** directory. The specification in the manifest.json file is done in the following manner:
+In LaSuli, the background scripts can be found in **src/backgroundScripts** directory. The files are:
+* background.js
+* colorList.js
+* model.js
+* Resource.js
+* Viewpoint.js
+
+Some more in depth explanations on those can be found in the **model.js** chapter below.
+
+The specification in the manifest.json file is done in the following manner:
 
 ```
 "background": {
@@ -48,7 +57,7 @@ A web extension can also include various user interface components, whose conten
 * Popups
 * Option pages
 
-In the case of LaSuli, we have a sidebar. A sidebar is a pane on the left-hand side of the webpage. In LaSuli, this is where the user can see the results of their analysis. In the project, the HTML-document can be found in **extension/page** directory. 
+In the case of LaSuli, we have a sidebar. A sidebar is a pane on the left-hand side of the webpage. In LaSuli, this is where the user can see the results of their analysis. In the project, the HTML-document can be found in **extension/page** directory. All of the functionality is defined by files in the **src/sidebar** directory.
 
 Similarly to background scripts, the sidebar has to be specified in the manifest.json file. It is done in the following manner:
 ```
@@ -86,6 +95,18 @@ This function is asynchronous (notice the async/await keywords), which is descri
 ### Web accessible resources
 
 Web accessible resources are images, HTML, CSS and JavaScript that is included in the extension. In the case of LaSuli, there are some buttons and icons that are displayed in the extension. These are located in the **extension/button** and **extension/icons** directories.
+
+### model.js
+
+As mentioned before in the chapter about background scripts, in LaSuli's project they are found in the **src/backgroundScripts** directory. In the manifest.js specification we can see, that the automatically loaded script is called background.js. But this script doesn't contain a lot of logic by itself.
+
+For this purpose, we utilise the model.js file. This file combines the Resource and Viewpoint classes to provide functionality for the extension. In that file is contained the main functionality, such as:
+* Connecting to and verifying a database
+* Handling the sessions
+* Fetching the highlights and viewpoints
+
+Then, these functionalities are used in the background.js file by importing the model.js file and handling everything in an object-oriented way.
+
 
 # Some important principles
 
