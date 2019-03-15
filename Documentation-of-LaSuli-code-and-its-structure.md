@@ -1,6 +1,6 @@
 # Introduction
 
-In this section, the structure of LaSuli web extension will be documented and explained. LaSuli was developed according to the Mozilla Browser Extension standard. The complete documentation for Mozilla Browser Extensions can be found [here](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions).
+In this section, the structure of LaSuli web extension will be documented and explained. Also, some main development principles and notices will be described to give a clearer understanding of the project's inner workings. LaSuli was developed according to the Mozilla Browser Extension standard. The complete documentation for Mozilla Browser Extensions can be found [here](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions).
 
 # Structure 
 
