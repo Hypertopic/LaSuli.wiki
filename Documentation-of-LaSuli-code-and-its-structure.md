@@ -209,9 +209,3 @@ messageHandler = async (message) => {
 		highlight(message.fragments, message.labels);
 		return true;
 ```
-
-
-
-# Conclusion
-
-These main structural components presented make up the project tree of LaSuli. With this documentation, it should be more clear how LaSuli web extension is built up and give some insight into its workings.
