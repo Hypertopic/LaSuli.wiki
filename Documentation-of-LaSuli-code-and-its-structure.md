@@ -6,7 +6,7 @@ In this section, the structure of LaSuli web extension will be documented and ex
 
 A web extension is essentially a collection of files that are packaged for easy distribution and installation. The files and directories usually follow a certain structure, which components will be described below.
 
-### manifest.json
+## manifest.json
 
 This is the only file that is mandatory for every extension. In this file, the basic metadata of the extension will be described.
 
@@ -22,7 +22,7 @@ The manifest.json file can also contain pointers to several other types of files
 * Default settings for both browser and sidebar (title, icons, etc)
 * Background scripts
 
-### Background scripts
+## Background scripts
 
 Web extensions often need to perform long-term operations, that should not depend on the particular web page or browser window. To help with that, we have background scripts. They are loaded as soon as the web extension is opened and will stay until the extension is disabled/uninstalled. It is also possible to load background pages by specifying a HTML-file. The script has to be specified in the manifest.json file (as mentioned above).
 
@@ -50,7 +50,7 @@ Another bonus of background scripts is the ability to use any of the WebExtensio
 In LaSuli, the APIs are accessed using the **browser** namespace. For example: 
 ```tabs = browser.tabs;```
 
-### Sidebar
+## Sidebar
 
 A web extension can also include various user interface components, whose content is defined as a HTML-document. These can be for example:
 * Sidebars 
@@ -68,7 +68,7 @@ Similarly to background scripts, the sidebar has to be specified in the manifest
 
 All of the aforementioned user interface components are a type of Extension pages. It means that it is also possible to access the WebExtensions API, just like with background scripts. This is done also with the **browser** namespace.
 
-### Content scripts
+## Content scripts
 
 Content scripts are scripts that are loaded into the web page and run within the context of that page (as opposed to background scripts which are part of the extension, or scripts which are part of the web site itself). Background scripts can't directly access the content of web pages. So if your extension needs to do that, you need content scripts. In the case of LaSuli, we need to highlight words on the web page, so that is why content scripts are useful to this project. 
 
@@ -92,11 +92,11 @@ async () => {
 ```
 This function is asynchronous (notice the async/await keywords), which is described in more detail below.
 
-### Web accessible resources
+## Web accessible resources
 
 Web accessible resources are images, HTML, CSS and JavaScript that is included in the extension. In the case of LaSuli, there are some buttons and icons that are displayed in the extension. These are located in the **extension/button** and **extension/icons** directories.
 
-### model.js
+## model.js
 
 As mentioned before in the chapter about background scripts, in LaSuli's project they are found in the **src/backgroundScripts** directory. In the manifest.js specification we can see, that the automatically loaded script is called background.js. But this script doesn't contain a lot of logic by itself.
 
@@ -112,16 +112,64 @@ Then, these functionalities are used in the background.js file by importing the 
 
 In this section, some more important principles of development in LaSuli will be described. Understanding these concepts and how they work will provide better understanding of this web extension and its mechanisms.
 
-### Arrow functions
+## Arrow functions
 
-Arrow functions were introduced with ES6 as a new syntax for writing JavaScript functions, with the aim to save developers time and simplify the syntax of functions. They utilize a new token, =>, that looks like an arrow. 
+Arrow functions were introduced with ES6 as a new syntax for writing JavaScript functions, with the aim to save developers time and simplify the syntax of functions. They utilize a new token, **=>**, that looks like an arrow. 
+
+#### What is ES6?
+
+If you are not familiar with the notation of ES6, a small explanation will be given. ES6 is an update to EcmaScript. EcmaScript is the standardized scripting language that JavaScript implements. For a long time, developers have not been content with the previous update - it lacks a lot of useful features that other languages have. Because JavaScript is so widely used (LaSuli is completely developed in JavaScript and React), a new update will have a big impact on web development. That's why ES6 is such an important improvement.
+
+#### Back to arrow functions...
 
 Arrow functions allow us to use fewer lines and represent the code more clearly, simplify function scoping (the visibility of variables) and the this keyword. They work much like Lambdas in other languages like C# or Python.  By using arrow functions, we avoid having to type the function keyword, return keyword and curly brackets.
 
 Now will be demonstrated some examples of arrow functions from ES6 and a comparison with how it used to be with the previous version, ES5.
 
+```
+// ES5
+var multiplyES5 = function(x, y) {
+  return x * y;
+};
 
-### Asynchronous operations
+// ES6
+const multiplyES6 = (x, y) => x * y;
+```
+It is easily seen that the ES6 version looks more clean and is definitely more readable. When there is only one expression in the body of the functions, curly brackets are not even needed. Also, the function uses only one line.
+```
+//ES5
+var phraseSplitterEs5 = function phraseSplitter(phrase) {
+  return phrase.split(' ');
+};
+
+//ES6
+const phraseSplitterEs6 = phrase => phrase.split(" ");
+```
+It can be seen that, when there is only on parameter, the parentheses are optional.
+```
+//ES5
+var docLogEs5 = function docLog() {
+    console.log(document);
+};
+
+//ES6
+var docLogEs6 = () => { console.log(document); };
+```
+When the function doesn't require any parameters, you can just leave the parentheses empty.
+```
+// ES5
+var prices = smartPhones.map(function(smartPhone) {
+  return smartPhone.price;
+});
+
+// ES6
+const prices = smartPhones.map(smartPhone => smartPhone.price);
+```
+This example shows the powerful way that arrow functions allow us to manipulate arrays. It is so much more readable and allows really smart ways to filter/collect data.
+
+There are many more uses for arrow functions, which can be further researched on the many resources available online. The main points given in this chapter are just to give a better understanding of LaSuli's code, as this notion is widely used there.
+
+## Asynchronous operations
 
 As it was also mentioned before, the background and content scripts utilise the JavaScript/WebExtension APIs in their work. To do this, we use the **browser** namespace. Some of these APIs will return a **Promise**, which is an  object that represents the eventual completion (or failure) of an asynchronous operation, and its resulting value. In the example below, the functionality of a Promise will be demonstrated:
 
@@ -180,7 +228,7 @@ As we can see, indeed the code resembles synchronous code, it looks simple and c
 
 **NB!** It has to be remembered that async/await is not supported by all browsers (ex. IE) and behave accordingly. 
 
-### Messages
+## Messages
 
 In order to communicate with the background scripts, the content scripts utilise a messaging system. There are two basic patterns for communicating between the background scripts and content scripts: 
 1. You can send one-off messages, with an optional response
