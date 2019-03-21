@@ -112,6 +112,15 @@ Then, these functionalities are used in the background.js file by importing the 
 
 In this section, some more important principles of development in LaSuli will be described. Understanding these concepts and how they work will provide better understanding of this web extension and its mechanisms.
 
+### Arrow functions
+
+Arrow functions were introduced with ES6 as a new syntax for writing JavaScript functions, with the aim to save developers time and simplify the syntax of functions. They utilize a new token, =>, that looks like an arrow. 
+
+Arrow functions allow us to use fewer lines and represent the code more clearly, simplify function scoping (the visibility of variables) and the this keyword. They work much like Lambdas in other languages like C# or Python.  By using arrow functions, we avoid having to type the function keyword, return keyword and curly brackets.
+
+Now will be demonstrated some examples of arrow functions from ES6 and a comparison with how it used to be with the previous version, ES5.
+
+
 ### Asynchronous operations
 
 As it was also mentioned before, the background and content scripts utilise the JavaScript/WebExtension APIs in their work. To do this, we use the **browser** namespace. Some of these APIs will return a **Promise**, which is an  object that represents the eventual completion (or failure) of an asynchronous operation, and its resulting value. In the example below, the functionality of a Promise will be demonstrated:
