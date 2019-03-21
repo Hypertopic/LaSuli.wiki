@@ -283,10 +283,12 @@ The definitions of internationalization vary, but the W3C standard defines it so
 #### l10n
 
 The W3C standard defines localization as the adaptation of a product, application or document content to meet the language, cultural and other requirements of a specific target market. In essence, it means adapting an application developed in the i18n-mindset to one or many specific languages and/or cultures. That means making the necessary translations for the i18n-developed application to use. But in addition to just translations, it can mean also adapting other aspects to the language/culture like:
+
 * Date and time formats
 * Currency
 * Legal requirements
 * Colors and symbols
+
 and many more...
 
 #### LinguiJS
