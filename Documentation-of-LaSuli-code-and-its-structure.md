@@ -271,3 +271,13 @@ Here is presented a diagram of the messaging system in LaSuli. The titles over e
 <img alt="Diagram of message system in LaSuli" src="https://user-images.githubusercontent.com/29357315/54758832-35980b80-4bed-11e9-89e6-fc8808d9b501.png">
 
 For example, it can be seen that the script Display.jsx, located in the sidebar directory, is sending messages to  the script content.js, located in contentScripts directory. The communication is done using two kinds of messages, whose aims are isLoaded and highlight.
+
+## Internationalization and Localization
+
+There are countless different languages and cultures in the world, which means that websites also have to be adapted to that. This is where the concepts of internationalization and localization become important. The widely recognised notions for them are i18n and l10n (counting the letters between the first and last letters). In this chapter, they will be more thoroughly described and there will be proposed one framework to use in LaSuli project.
+
+#### i18n
+
+#### l10n
+
+#### LinguiJS
