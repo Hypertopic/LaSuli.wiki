@@ -274,10 +274,19 @@ For example, it can be seen that the script Display.jsx, located in the sidebar 
 
 ## Internationalization and Localization
 
-There are countless different languages and cultures in the world, which means that websites also have to be adapted to that. This is where the concepts of internationalization and localization become important. The widely recognised notions for them are i18n and l10n (counting the letters between the first and last letters). In this chapter, they will be more thoroughly described and there will be proposed one framework to use in LaSuli project.
+There are countless different languages and cultures in the world, which means that websites also have to be adapted to that. This is where the concepts of internationalization and localization become important. They focus on the linguistic aspect of development. The widely recognised notions for them are i18n and l10n (counting the letters between the first and last letters). In this chapter, they will be more thoroughly described and there will be proposed one framework to use in LaSuli project.
 
 #### i18n
 
+The definitions of internationalization vary, but the W3C standard defines it so: Internationalization is the design and development of a product, application or document content that enables easy localization for target audiences that vary in culture, region, or language. That means, it is a way of writing code in a dynamic way, so that it could easily be adapted to different languages, without hardcoding the language. i18n could be thought as a "mindset" of writing code: designing the project in a way that could be useful to users all over the world. 
+
 #### l10n
+
+The W3C standard defines localization as the adaptation of a product, application or document content to meet the language, cultural and other requirements of a specific target market. In essence, it means adapting an application developed in the i18n-mindset to one or many specific languages and/or cultures. That means making the necessary translations for the i18n-developed application to use. But in addition to just translations, it can mean also adapting other aspects to the language/culture like:
+* Date and time formats
+* Currency
+* Legal requirements
+* Colors and symbols
+and many more...
 
 #### LinguiJS
