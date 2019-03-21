@@ -126,6 +126,7 @@ Arrow functions allow us to use fewer lines and represent the code more clearly,
 
 Now will be demonstrated some examples of arrow functions from ES6 and a comparison with how it used to be with the previous version, ES5.
 
+It is easily seen that the ES6 version looks more clean and is definitely more readable. When there is only one expression in the body of the functions, curly brackets are not even needed. Also, the function uses only one line:
 ```
 // ES5
 var multiplyES5 = function(x, y) {
@@ -135,7 +136,7 @@ var multiplyES5 = function(x, y) {
 // ES6
 const multiplyES6 = (x, y) => x * y;
 ```
-It is easily seen that the ES6 version looks more clean and is definitely more readable. When there is only one expression in the body of the functions, curly brackets are not even needed. Also, the function uses only one line.
+It can be seen that, when there is only on parameter, the parentheses are optional:
 ```
 //ES5
 var phraseSplitterEs5 = function phraseSplitter(phrase) {
@@ -145,7 +146,7 @@ var phraseSplitterEs5 = function phraseSplitter(phrase) {
 //ES6
 const phraseSplitterEs6 = phrase => phrase.split(" ");
 ```
-It can be seen that, when there is only on parameter, the parentheses are optional.
+When the function doesn't require any parameters, you can just leave the parentheses empty:
 ```
 //ES5
 var docLogEs5 = function docLog() {
@@ -155,7 +156,7 @@ var docLogEs5 = function docLog() {
 //ES6
 var docLogEs6 = () => { console.log(document); };
 ```
-When the function doesn't require any parameters, you can just leave the parentheses empty.
+This example shows the powerful way that arrow functions allow us to manipulate arrays. It is so much more readable and allows really smart ways to filter/collect data:
 ```
 // ES5
 var prices = smartPhones.map(function(smartPhone) {
@@ -165,7 +166,6 @@ var prices = smartPhones.map(function(smartPhone) {
 // ES6
 const prices = smartPhones.map(smartPhone => smartPhone.price);
 ```
-This example shows the powerful way that arrow functions allow us to manipulate arrays. It is so much more readable and allows really smart ways to filter/collect data.
 
 There are many more uses for arrow functions, which can be further researched on the many resources available online. The main points given in this chapter are just to give a better understanding of LaSuli's code, as this notion is widely used there.
 
@@ -270,4 +270,4 @@ Here is presented a diagram of the messaging system in LaSuli. The titles over e
 
 <img alt="Diagram of message system in LaSuli" src="https://user-images.githubusercontent.com/29357315/54758832-35980b80-4bed-11e9-89e6-fc8808d9b501.png">
 
-For example, it can be seen that the script Display.jsx, located in the sidebar directory, is communicating with the script content.js, located in contentScripts directory, using two kinds of messages, whose aims are isLoaded and highlight.
+For example, it can be seen that the script Display.jsx, located in the sidebar directory, is sending messages to  the script content.js, located in contentScripts directory. The communication is done using two kinds of messages, whose aims are isLoaded and highlight.
