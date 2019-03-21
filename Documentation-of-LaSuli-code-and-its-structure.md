@@ -276,6 +276,10 @@ For example, it can be seen that the script Display.jsx, located in the sidebar 
 
 There are countless different languages and cultures in the world, which means that websites also have to be adapted to that. This is where the concepts of internationalization and localization become important. They focus on the linguistic aspect of development. The widely recognised notions for them are i18n and l10n (counting the letters between the first and last letters). In this chapter, they will be more thoroughly described and there will be proposed one framework to use in LaSuli project.
 
+<img alt="Cycle of l10n and i18n" src="https://user-images.githubusercontent.com/29357315/54769453-7a2da200-4c01-11e9-868b-c129341b3c53.png">
+
+Here can be seen a general example of the lifecycle of an international product and the different steps it contains. This model is based on the one presented by the Localization Industry Standards Association.
+
 #### i18n
 
 The definitions of internationalization vary, but the W3C standard defines it so: Internationalization is the design and development of a product, application or document content that enables easy localization for target audiences that vary in culture, region, or language. That means, it is a way of writing code in a dynamic way, so that it could easily be adapted to different languages, without hardcoding the language. i18n could be thought as a "mindset" of writing code: designing the project in a way that could be useful to users all over the world. 
