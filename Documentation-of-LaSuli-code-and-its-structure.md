@@ -121,15 +121,95 @@ Then, these functionalities are used in the background.js file by importing the 
 
 In this section, some more important principles of development in LaSuli will be described. Understanding these concepts and how they work will provide better understanding of this web extension and its mechanisms.
 
+## Internationalization and Localization
+
+There are countless different languages and cultures in the world, which means that websites also have to be adapted to that. This is where the concepts of internationalization and localization become important. They focus on the linguistic aspect of development. The widely recognised notions for them are **i18n** and **l10n** (counting the letters between the first and last letters). In this chapter, they will be more thoroughly described and there will be proposed one framework to use in LaSuli project.
+
+<img width="681" alt="Life cycle of i18n and l10n" src="https://user-images.githubusercontent.com/29357315/54815313-fc65a700-4c91-11e9-955e-3a3a5dd494cb.png">
+
+Here can be seen a general example of the lifecycle of an international product and the different steps it contains. This model is based on the one presented by the Localization Industry Standards Association.
+
+### i18n
+
+The definitions of internationalization vary, but the W3C standard defines it so: Internationalization is the design and development of a product, application or document content that enables easy localization for target audiences that vary in culture, region, or language. That means, it is a way of writing code in a dynamic way, so that it could easily be adapted to different languages, without hardcoding the language. i18n could be thought as a "mindset" of writing code: designing the project in a way that could be useful to users all over the world. 
+
+### l10n
+
+The W3C standard defines localization as the adaptation of a product, application or document content to meet the language, cultural and other requirements of a specific target market. In essence, it means adapting an application developed in the i18n-mindset to one or many specific languages and/or cultures. That means making the necessary translations for the i18n-developed application to use. But in addition to just translations, it can mean also adapting other aspects to the language/culture like:
+
+* Date and time formats
+* Currency
+* Legal requirements
+* Colors and symbols
+
+and many more...
+
+### LinguiJS
+
+LinguiJS is an internationalization framework for JavaScript. It's the one used in doing i18n for LaSuli. It was the chosen solution for being:
+* Clean and readable - text and messages are surrounded just by <Trans> tags, which keepts the code cohesive
+* Universal - LinguiJS can be used anywhere, providing functionality for JavaScript and also React
+* Unopinionated - LinguiJS supports message keys as well as auto generated messages
+
+It also possesses a very powerful tool called CLI. CLI provides the lingui command for extracting, merging and compiling message catalogs. The extracting will generate .json files, with key-value pairs in Message catalogs, which only need to be translated. 
+
+There are 3 different ways to provide the key for translations. They will be explained and compared.
+
+#### 1. Source language
+This is the default for providing the key value for translations. The key is generated from the content of \<Trans\> tags, which means it uses source language.
+
+```
+<h1><Trans>Message</Trans></h1>
+```
+
+The generated key will look like this:
+```
+{
+   "Message": ""
+}
+```
+It can be seen that in the extracted .json file, the key is automatically taken from the contents of the \<Trans\> tags.
+
+#### 2. Message ID 
+
+It is also possible to assign an id attribute inside the \<Trans\> tags, which signals to the extracting tool to use this value as the key.
+```
+<h1><Trans id="message.title" defaults="Message" /></h1>
+```
+Which generates the following key:
+
+```
+{
+   "message.title": ""
+}
+```
+Here the key will be the previously assigned id value. The translation will be automatically provided for the source language of the application.
+
+
+#### 3. Hybrid
+
+It is also possible to have a hybrid of the previous two. That means, there is both an id attribute for the key and a source language in the \<Trans\> tags.
+```
+<h1><Trans id="message.title">Message</Trans></h1>
+```
+The generated key is identical to the previous option:
+```
+{
+   "message.title": ""
+}
+```
+Again, the translation will be automatically provided for the source language.
+
+
 ## Arrow functions
 
 Arrow functions were introduced with ES6 as a new syntax for writing JavaScript functions, with the aim to save developers time and simplify the syntax of functions. They utilize a new token, **=>**, that looks like an arrow. 
 
-#### What is ES6?
+### What is ES6?
 
 If you are not familiar with the notation of ES6, a small explanation will be given. ES6 is an update to EcmaScript. EcmaScript is the standardized scripting language that JavaScript implements. For a long time, developers have not been content with the previous update - it lacks a lot of useful features that other languages have. Because JavaScript is so widely used (LaSuli is completely developed in JavaScript and React), a new update will have a big impact on web development. That's why ES6 is such an important improvement.
 
-#### Back to arrow functions...
+### Back to arrow functions...
 
 Arrow functions allow us to use fewer lines and represent the code more clearly, simplify function scoping (the visibility of variables) and the this keyword. They work much like Lambdas in other languages like C# or Python.  By using arrow functions, we avoid having to type the function keyword, return keyword and curly brackets.
 
@@ -281,27 +361,3 @@ Here is presented a diagram of the messaging system in LaSuli. The titles over e
 
 For example, it can be seen that the script Display.jsx, located in the sidebar directory, is sending messages to  the script content.js, located in contentScripts directory. The communication is done using two kinds of messages, whose aims are isLoaded and highlight.
 
-## Internationalization and Localization
-
-There are countless different languages and cultures in the world, which means that websites also have to be adapted to that. This is where the concepts of internationalization and localization become important. They focus on the linguistic aspect of development. The widely recognised notions for them are i18n and l10n (counting the letters between the first and last letters). In this chapter, they will be more thoroughly described and there will be proposed one framework to use in LaSuli project.
-
-<img width="681" alt="Life cycle of i18n and l10n" src="https://user-images.githubusercontent.com/29357315/54815313-fc65a700-4c91-11e9-955e-3a3a5dd494cb.png">
-
-Here can be seen a general example of the lifecycle of an international product and the different steps it contains. This model is based on the one presented by the Localization Industry Standards Association.
-
-#### i18n
-
-The definitions of internationalization vary, but the W3C standard defines it so: Internationalization is the design and development of a product, application or document content that enables easy localization for target audiences that vary in culture, region, or language. That means, it is a way of writing code in a dynamic way, so that it could easily be adapted to different languages, without hardcoding the language. i18n could be thought as a "mindset" of writing code: designing the project in a way that could be useful to users all over the world. 
-
-#### l10n
-
-The W3C standard defines localization as the adaptation of a product, application or document content to meet the language, cultural and other requirements of a specific target market. In essence, it means adapting an application developed in the i18n-mindset to one or many specific languages and/or cultures. That means making the necessary translations for the i18n-developed application to use. But in addition to just translations, it can mean also adapting other aspects to the language/culture like:
-
-* Date and time formats
-* Currency
-* Legal requirements
-* Colors and symbols
-
-and many more...
-
-#### LinguiJS
