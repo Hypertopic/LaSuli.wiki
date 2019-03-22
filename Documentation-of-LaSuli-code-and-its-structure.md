@@ -6,6 +6,10 @@ In this section, the structure of LaSuli web extension will be documented and ex
 
 A web extension is essentially a collection of files that are packaged for easy distribution and installation. The files and directories usually follow a certain structure, which components will be described below.
 
+<img width="783" alt="Screenshot 2019-03-22 at 11 23 25" src="https://user-images.githubusercontent.com/29357315/54816650-1ce33080-4c95-11e9-912f-655cc48432f1.png">
+
+Here can be seen the general structure of LaSuli, to help better understand the chapters below and to get a visual idea of the building blocks of this extension.
+
 ## manifest.json
 
 This is the only file that is mandatory for every extension. In this file, the basic metadata of the extension will be described.
