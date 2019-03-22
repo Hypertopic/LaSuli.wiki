@@ -6,7 +6,7 @@ In this section, the structure of LaSuli web extension will be documented and ex
 
 A web extension is essentially a collection of files that are packaged for easy distribution and installation. The files and directories usually follow a certain structure, which components will be described below.
 
-<img width="776" alt="Screenshot 2019-03-22 at 11 30 27" src="https://user-images.githubusercontent.com/29357315/54817271-cd056900-4c96-11e9-9af7-165f7ebcc683.png">
+<img width="776" alt="LaSuli project structure" src="https://user-images.githubusercontent.com/29357315/54817271-cd056900-4c96-11e9-9af7-165f7ebcc683.png">
 
 Here can be seen the general structure of LaSuli, to help better understand the chapters below and to get a visual idea of the building blocks of this extension.
 
@@ -99,6 +99,11 @@ This function is asynchronous (notice the async/await keywords), which is descri
 ## Web accessible resources
 
 Web accessible resources are images, HTML, CSS and JavaScript that is included in the extension. In the case of LaSuli, there are some buttons and icons that are displayed in the extension. These are located in the **extension/button** and **extension/icons** directories.
+
+![LaSuli icon](https://user-images.githubusercontent.com/29357315/54817680-d17e5180-4c97-11e9-9ea5-e87a846b4adb.png)
+![LaSuli icon grey](https://user-images.githubusercontent.com/29357315/54817678-ce836100-4c97-11e9-809a-cbe05cbde628.png)
+
+Here can be seen the icons used in LaSuli.
 
 ## model.js
 
