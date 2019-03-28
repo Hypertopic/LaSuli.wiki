@@ -361,3 +361,18 @@ Here is presented a diagram of the messaging system in LaSuli. The titles over e
 
 For example, it can be seen that the script Display.jsx, located in the sidebar directory, is sending messages to  the script content.js, located in contentScripts directory. The communication is done using two kinds of messages, whose aims are isLoaded and highlight.
 
+# Bibliography
+
+* Mozilla Web Extension documentation (https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions)
+* W3 about i18n and l10n (https://www.w3.org/International/questions/qa-i18n)
+* LingPerfect about i18n and l10n (https://www.lptranslations.com/blog-post/difference-localization-globalization-internationalization/)
+* Localization Industry Standards Association or LISA (https://en.wikipedia.org/wiki/Localization_Industry_Standards_Association)
+* LinguiJS documentation (https://lingui.js.org/)
+* Sitepoint about Arrow functions (https://www.sitepoint.com/es6-arrow-functions-new-fat-concise-syntax-javascript/)
+* About ES6 (https://es6.io/)
+* About async/await (https://www.valentinog.com/blog/how-async-await-in-react/)
+
+
+
+
+
