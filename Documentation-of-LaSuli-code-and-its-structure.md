@@ -357,7 +357,7 @@ messageHandler = async (message) => {
 ```
 Here is presented a diagram of the messaging system in LaSuli. The titles over each section are indicating the type of the scripts and which directory they are located in. The sending and receiving scripts are indicated by the way the arrow is pointing. On each connection (arrow) we can see the different types of messages, which can be distinguished by their aim attribute.
 
-<img alt="Diagram of message system in LaSuli" src="https://user-images.githubusercontent.com/29357315/54758832-35980b80-4bed-11e9-89e6-fc8808d9b501.png">
+<img width="872" alt="Diagram of message system in LaSuli" src="https://user-images.githubusercontent.com/29357315/55141811-8488f800-513b-11e9-9c88-8b344d975a69.png">
 
 For example, it can be seen that the script Display.jsx, located in the sidebar directory, is sending messages to  the script content.js, located in contentScripts directory. The communication is done using two kinds of messages, whose aims are isLoaded and highlight.
 
