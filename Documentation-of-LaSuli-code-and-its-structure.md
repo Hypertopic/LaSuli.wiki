@@ -201,6 +201,20 @@ The generated key is identical to the previous option:
 ```
 Again, the translation will be automatically provided for the source language.
 
+## Content negotiation
+
+Content negotiation is a concept that is a part of the HTTP protocol and is closely associated with Internationalization and Localization. It is a way to accept exactly the kind of resources the user has specified, which among other things also includes their preferred language. Using Content negotiation we are able to serve a different representation of a resource at the same URI. This means that the user requests a resource with the general URI, but the server is able to identify the user's preferences and return the most appropriate resources according to them. There are two ways to negotiate with the servers:
+
+1. Server-driven negotiation (proactive negotiation)
+2. Agent-driven negotiation (reactive negotiation)
+
+The more common mechanism is server-driven negotiation, which will be explained a bit more thoroughly. 
+
+### Server-driven negotiation
+
+Server-driven negotiation (also called proactive negotiation) is done using special HTTP headers, which allow the client or server pass additional information with the sent request or response. These headers are carrying the data to identify the preference choices the user has made. The server will then analyse the contents of these headers and offer the best representation of the resource possible.
+
+<img width="717" alt="Screenshot 2019-04-15 at 11 20 33" src="https://user-images.githubusercontent.com/29357315/56121535-98708e80-5f70-11e9-9d30-6316c4105d8e.png">
 
 ## Arrow functions
 
@@ -372,7 +386,7 @@ For example, it can be seen that the script Display.jsx, located in the sidebar 
 * Sitepoint about Arrow functions (https://www.sitepoint.com/es6-arrow-functions-new-fat-concise-syntax-javascript/)
 * About ES6 (https://es6.io/)
 * About async/await (https://www.valentinog.com/blog/how-async-await-in-react/)
-
+* About content negotiation (https://developer.mozilla.org/en-US/docs/Web/HTTP/Content_negotiation)
 
 
 
