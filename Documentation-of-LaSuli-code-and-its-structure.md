@@ -225,6 +225,14 @@ There are different kinds of headers to specify the different kinds of preferenc
 * RAM memory of the device
 * Browser being used
 
+### Accept-Language
+
+With Internationalization and Localization being our main concern regarding Content negotiation, the more interesting HTTP header is Accept-Language. This header lets the server know which natural languages the client is able to understand and also the preferred locale. This header is a hint to be used when the server has no way of determining the language via another way, like a specific URL, that is controlled by an explicit user decision.
+
+Here is an example of an Accept-Language header that can be sent with a request.
+```
+Accept-Language: en-US,en;q=0.5
+```
 
 ## Arrow functions
 
