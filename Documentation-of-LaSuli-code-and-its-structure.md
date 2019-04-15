@@ -212,9 +212,19 @@ The more common mechanism is server-driven negotiation, which will be explained 
 
 ### Server-driven negotiation
 
-Server-driven negotiation (also called proactive negotiation) is done using special HTTP headers, which allow the client or server pass additional information with the sent request or response. These headers are carrying the data to identify the preference choices the user has made. The server will then analyse the contents of these headers and offer the best representation of the resource possible.
+Server-driven negotiation (also called proactive negotiation) is done using special HTTP headers, which allow the client or server pass additional information with the sent request or response. These headers are carrying the data to identify the preference choices the user has made. The server will then analyse the contents of these headers and offer the best representation of the resource possible. A visual representation can be seen on the diagram below (from MDN Web Docs).
 
 <img width="717" alt="Screenshot 2019-04-15 at 11 20 33" src="https://user-images.githubusercontent.com/29357315/56121535-98708e80-5f70-11e9-9d30-6316c4105d8e.png">
+
+There are different kinds of headers to specify the different kinds of preferences the client wishes to receive. Among many other things, the most common ones are:
+
+* Character encodings
+* Language
+* MIME types of media resources
+* Device type and its screen measurements
+* RAM memory of the device
+* Browser being used
+
 
 ## Arrow functions
 
