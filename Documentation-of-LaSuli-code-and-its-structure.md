@@ -233,6 +233,9 @@ Here is an example of an Accept-Language header that can be sent with a request.
 ```
 Accept-Language: en-US,en;q=0.5
 ```
+Firstly in the header is seen the **language tag** (also known as locale identifier). It consists of the 2-3 letter  base language tag (en in the example) that can optionally be followed by subtags separated by `-`. Subtags can be used to specify a dialect or a region or an alphabet (en-US in the example).
+
+Optionally, there can also be specified **quality values**. Quality values are used to describe the order of priority of values, the highest priority being 1 and the lowest 0. They are marked by `;q=`
 
 ## Arrow functions
 
